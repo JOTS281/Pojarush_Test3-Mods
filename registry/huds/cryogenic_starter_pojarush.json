@@ -8,7 +8,8 @@
   ],
   "files": {
     "controls": {
-      "path": "huds/cryogenic_starter_pojarush/cryogenic_starter_pojarush.json",
+      "name": "cryogenic_starter_pojarush.json",
+      "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/hud-cryogenic_starter_pojarush/cryogenic_starter_pojarush.json",
       "size": 24795,
       "sha256": "29076cb66b66f5f791db27edd177227d065b06771fe2a99c028189bc0457f2be"
     },
