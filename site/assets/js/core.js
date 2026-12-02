@@ -269,7 +269,7 @@ const STRINGS = {
     uh_notZip: "The icons file must be a .zip file.",
     uh_tooBigFile: "{file} is larger than {n} MiB.",
     uh_notOwner: "The id {id} already belongs to {owners}. Choose another name.",
-    uh_updating: "You already published this HUD. Posting replaces its files, so choose the files and images again.",
+    uh_updating: "You already published this HUD. Posting replaces its files, so choose the files again. An updated HUD image is required: add a new or changed image.",
     uh_done: "HUD sent. It appears on the site in less than 5 minutes.",
     uh_openPage: "Open HUD page",
     uh_another: "Upload another HUD"
@@ -542,7 +542,7 @@ const STRINGS = {
     uh_notZip: "O arquivo dos ícones precisa ser .zip.",
     uh_tooBigFile: "{file} tem mais de {n} MiB.",
     uh_notOwner: "O id {id} já pertence a {owners}. Escolha outro nome.",
-    uh_updating: "Você já publicou esta HUD. Postar de novo substitui os arquivos, então escolha os arquivos e as imagens outra vez.",
+    uh_updating: "Você já publicou esta HUD. Postar de novo substitui os arquivos, então escolha os arquivos outra vez. É obrigatório enviar a foto atualizada da HUD: adicione uma imagem nova ou alterada.",
     uh_done: "HUD enviada. Ela aparece no site em menos de 5 minutos.",
     uh_openPage: "Abrir página da HUD",
     uh_another: "Enviar outra HUD"

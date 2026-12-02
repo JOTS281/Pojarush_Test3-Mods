@@ -508,6 +508,11 @@ def hud(folder, data, meta):
         if not images[1:]:
             thumb = webp_bytes(img, 640)
             images.append((f"t-{digest(thumb)}.webp", thumb))
+    if existing:
+        old_names = {Path(x).name for x in existing.get("previews", [])}
+        new_names = {n for n, _ in images if n.startswith("p-")}
+        if new_names <= old_names:
+            raise Reject("To update a HUD you must send an updated HUD image. The image sent is the same as the current one.")
     for fname, raw in [*files.items(), *images]:
         keep.add(fname)
     sync_files(assets, "*", keep)
