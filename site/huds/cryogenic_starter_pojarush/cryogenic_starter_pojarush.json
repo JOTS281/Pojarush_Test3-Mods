@@ -1,0 +1,883 @@
+{
+    "pojarush": 1,
+    "name": "Cryogenic Starter",
+    "author": "Cryogenic Launcher",
+    "version": "1.0",
+    "description": "",
+    "layers": [
+        {
+            "id": "main",
+            "visible": true,
+            "visibility": "ALWAYS"
+        },
+        {
+            "id": "more",
+            "visible": false,
+            "visibility": "ALWAYS"
+        }
+    ],
+    "buttons": [
+        {
+            "id": "menu",
+            "text": "☰",
+            "layer": "main",
+            "x": 0.0,
+            "y": 0.0,
+            "width": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "visibility": "ALWAYS",
+            "press": [],
+            "tap": [
+                {
+                    "t": "menu"
+                }
+            ],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 12.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "esc",
+            "text": "Esc",
+            "layer": "main",
+            "x": 0.07500000298023224,
+            "y": 0.0,
+            "width": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "visibility": "ALWAYS",
+            "press": [
+                {
+                    "t": "key",
+                    "code": 111
+                }
+            ],
+            "tap": [],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 12.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "chat",
+            "text": "💬",
+            "layer": "main",
+            "x": 0.4000000059604645,
+            "y": 0.0,
+            "width": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "visibility": "IN_GAME",
+            "press": [
+                {
+                    "t": "key",
+                    "code": 48
+                }
+            ],
+            "tap": [],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 12.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "keyboard",
+            "text": "⌨",
+            "layer": "main",
+            "x": 0.4699999988079071,
+            "y": 0.0,
+            "width": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "visibility": "ALWAYS",
+            "press": [],
+            "tap": [
+                {
+                    "t": "keyboard"
+                }
+            ],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 12.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "camera",
+            "text": "F5",
+            "layer": "main",
+            "x": 0.5400000214576721,
+            "y": 0.0,
+            "width": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "visibility": "IN_GAME",
+            "press": [
+                {
+                    "t": "key",
+                    "code": 135
+                }
+            ],
+            "tap": [],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 12.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "list",
+            "text": "Tab",
+            "layer": "main",
+            "x": 0.6100000143051147,
+            "y": 0.0,
+            "width": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "visibility": "IN_GAME",
+            "press": [
+                {
+                    "t": "key",
+                    "code": 61
+                }
+            ],
+            "tap": [],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 12.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "more",
+            "text": "⋯",
+            "layer": "main",
+            "x": 0.6800000071525574,
+            "y": 0.0,
+            "width": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "visibility": "ALWAYS",
+            "press": [],
+            "tap": [
+                {
+                    "t": "layer",
+                    "ids": [
+                        "more"
+                    ],
+                    "mode": 0
+                }
+            ],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 12.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "inventory",
+            "text": "E",
+            "layer": "main",
+            "x": 1.0,
+            "y": 0.0,
+            "width": {
+                "fraction": 0.12999999523162842,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.12999999523162842,
+                "ofWidth": false
+            },
+            "visibility": "IN_GAME",
+            "press": [
+                {
+                    "t": "key",
+                    "code": 33
+                }
+            ],
+            "tap": [],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 12.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "drop",
+            "text": "Q",
+            "layer": "main",
+            "x": 1.0,
+            "y": 0.20000000298023224,
+            "width": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "visibility": "IN_GAME",
+            "press": [
+                {
+                    "t": "key",
+                    "code": 45
+                }
+            ],
+            "tap": [],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 12.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "attack",
+            "text": "⚔",
+            "layer": "main",
+            "x": 0.9850000143051147,
+            "y": 0.4699999988079071,
+            "width": {
+                "fraction": 0.17000000178813934,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.17000000178813934,
+                "ofWidth": false
+            },
+            "visibility": "IN_GAME",
+            "press": [
+                {
+                    "t": "mouse",
+                    "button": 0
+                }
+            ],
+            "tap": [],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": true,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 500.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "use",
+            "text": "✋",
+            "layer": "main",
+            "x": 0.8600000143051147,
+            "y": 0.6200000047683716,
+            "width": {
+                "fraction": 0.15000000596046448,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.15000000596046448,
+                "ofWidth": false
+            },
+            "visibility": "IN_GAME",
+            "press": [
+                {
+                    "t": "mouse",
+                    "button": 1
+                }
+            ],
+            "tap": [],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": true,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 500.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "jump",
+            "text": "▲",
+            "layer": "main",
+            "x": 0.9549999833106995,
+            "y": 0.9300000071525574,
+            "width": {
+                "fraction": 0.1899999976158142,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.1899999976158142,
+                "ofWidth": false
+            },
+            "visibility": "IN_GAME",
+            "press": [
+                {
+                    "t": "key",
+                    "code": 62
+                }
+            ],
+            "tap": [],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": true,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 500.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "sneak",
+            "text": "⇩",
+            "layer": "main",
+            "x": 0.8149999976158142,
+            "y": 0.9700000286102295,
+            "width": {
+                "fraction": 0.14000000059604645,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.14000000059604645,
+                "ofWidth": false
+            },
+            "visibility": "IN_GAME",
+            "press": [],
+            "tap": [],
+            "toggle": [
+                {
+                    "t": "key",
+                    "code": 59
+                }
+            ],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 500.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "sprint",
+            "text": "»",
+            "layer": "main",
+            "x": 0.30000001192092896,
+            "y": 0.800000011920929,
+            "width": {
+                "fraction": 0.12999999523162842,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.12999999523162842,
+                "ofWidth": false
+            },
+            "visibility": "IN_GAME",
+            "press": [
+                {
+                    "t": "key",
+                    "code": 113
+                }
+            ],
+            "tap": [],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 500.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "debug",
+            "text": "F3",
+            "layer": "more",
+            "x": 0.4000000059604645,
+            "y": 0.17000000178813934,
+            "width": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "visibility": "ALWAYS",
+            "press": [
+                {
+                    "t": "key",
+                    "code": 133
+                }
+            ],
+            "tap": [],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 12.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "hidegui",
+            "text": "F1",
+            "layer": "more",
+            "x": 0.4699999988079071,
+            "y": 0.17000000178813934,
+            "width": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "visibility": "ALWAYS",
+            "press": [
+                {
+                    "t": "key",
+                    "code": 131
+                }
+            ],
+            "tap": [],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 12.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "screenshot",
+            "text": "F2",
+            "layer": "more",
+            "x": 0.5400000214576721,
+            "y": 0.17000000178813934,
+            "width": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "visibility": "ALWAYS",
+            "press": [
+                {
+                    "t": "key",
+                    "code": 132
+                }
+            ],
+            "tap": [],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 12.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "swap",
+            "text": "F",
+            "layer": "more",
+            "x": 0.6100000143051147,
+            "y": 0.17000000178813934,
+            "width": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "visibility": "IN_GAME",
+            "press": [
+                {
+                    "t": "key",
+                    "code": 34
+                }
+            ],
+            "tap": [],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 12.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        },
+        {
+            "id": "advancements",
+            "text": "L",
+            "layer": "more",
+            "x": 0.6800000071525574,
+            "y": 0.17000000178813934,
+            "width": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "height": {
+                "fraction": 0.10999999940395355,
+                "ofWidth": false
+            },
+            "visibility": "IN_GAME",
+            "press": [
+                {
+                    "t": "key",
+                    "code": 40
+                }
+            ],
+            "tap": [],
+            "toggle": [],
+            "swipe": false,
+            "penetrable": false,
+            "interactive": true,
+            "spam": false,
+            "spamCps": 20.0,
+            "style": {
+                "fill": 1427119148,
+                "fillPressed": -1434461953,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -864036609,
+                "strokeDp": 1.5,
+                "radiusDp": 12.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        }
+    ],
+    "sticks": [
+        {
+            "id": "move",
+            "layer": "main",
+            "x": 0.03999999910593033,
+            "y": 0.9300000071525574,
+            "size": {
+                "fraction": 0.4399999976158142,
+                "ofWidth": false
+            },
+            "visibility": "IN_GAME",
+            "directions": {
+                "0": [
+                    {
+                        "t": "key",
+                        "code": 32
+                    }
+                ],
+                "1": [
+                    {
+                        "t": "key",
+                        "code": 51
+                    },
+                    {
+                        "t": "key",
+                        "code": 32
+                    }
+                ],
+                "2": [
+                    {
+                        "t": "key",
+                        "code": 51
+                    }
+                ],
+                "3": [
+                    {
+                        "t": "key",
+                        "code": 51
+                    },
+                    {
+                        "t": "key",
+                        "code": 29
+                    }
+                ],
+                "4": [
+                    {
+                        "t": "key",
+                        "code": 29
+                    }
+                ],
+                "5": [
+                    {
+                        "t": "key",
+                        "code": 47
+                    },
+                    {
+                        "t": "key",
+                        "code": 29
+                    }
+                ],
+                "6": [
+                    {
+                        "t": "key",
+                        "code": 47
+                    }
+                ],
+                "7": [
+                    {
+                        "t": "key",
+                        "code": 47
+                    },
+                    {
+                        "t": "key",
+                        "code": 32
+                    }
+                ]
+            },
+            "lock": [],
+            "canLock": true,
+            "lockThreshold": 0.30000001192092896,
+            "deadZone": 0.11999999731779099,
+            "doubleTap": [
+                {
+                    "t": "key",
+                    "code": 59
+                }
+            ],
+            "autoRun": false,
+            "style": {
+                "fill": 856693804,
+                "fillPressed": -1711276033,
+                "text": -1,
+                "textPressed": -1,
+                "stroke": -1434461953,
+                "strokeDp": 2.0,
+                "radiusDp": 500.0,
+                "textSp": 14.0,
+                "radiusInPx": false
+            }
+        }
+    ]
+}
