@@ -43,6 +43,9 @@ export const EXTRA_LANGS = {
 
 export const EXTRA = {
   "es": {
+    "uh_launchers": "Launchers (selecciona uno o más)",
+    "uh_needLauncher": "Selecciona al menos un launcher para esta HUD.",
+    "hud_launchers": "Funciona en",
     "search": "Buscar mods...",
     "sortBy": "Ordenar por:",
     "sort_relevance": "Relevancia",
@@ -224,6 +227,9 @@ export const EXTRA = {
     "edit_back": "Volver a la página del mod"
   },
   "fr": {
+    "uh_launchers": "Lanceurs (sélectionnez-en un ou plusieurs)",
+    "uh_needLauncher": "Sélectionnez au moins un lanceur pour ce HUD.",
+    "hud_launchers": "Fonctionne sur",
     "search": "Rechercher des mods...",
     "sortBy": "Trier par :",
     "sort_relevance": "Pertinence",
@@ -405,6 +411,9 @@ export const EXTRA = {
     "edit_back": "Retour à la page du mod"
   },
   "de": {
+    "uh_launchers": "Launcher (eins oder mehrere auswählen)",
+    "uh_needLauncher": "Wähle mindestens einen Launcher für dieses HUD.",
+    "hud_launchers": "Funktioniert mit",
     "search": "Mods suchen...",
     "sortBy": "Sortieren nach:",
     "sort_relevance": "Relevanz",
@@ -586,6 +595,9 @@ export const EXTRA = {
     "edit_back": "Zurück zur Mod-Seite"
   },
   "nl": {
+    "uh_launchers": "Launchers (selecteer één of meer)",
+    "uh_needLauncher": "Selecteer minstens één launcher voor deze HUD.",
+    "hud_launchers": "Werkt op",
     "search": "Mods zoeken...",
     "sortBy": "Sorteren op:",
     "sort_relevance": "Relevantie",
@@ -767,6 +779,9 @@ export const EXTRA = {
     "edit_back": "Terug naar de modpagina"
   },
   "it": {
+    "uh_launchers": "Launcher (selezionane uno o più)",
+    "uh_needLauncher": "Seleziona almeno un launcher per questo HUD.",
+    "hud_launchers": "Funziona su",
     "search": "Cerca mod...",
     "sortBy": "Ordina per:",
     "sort_relevance": "Rilevanza",
@@ -877,6 +892,9 @@ export const EXTRA = {
     "loginOff": "Il caricamento dal sito non è ancora attivo."
   },
   "ru": {
+    "uh_launchers": "Лаунчеры (выберите один или несколько)",
+    "uh_needLauncher": "Выберите хотя бы один лаунчер для этого HUD.",
+    "hud_launchers": "Работает на",
     "search": "Поиск модов...",
     "sortBy": "Сортировать по:",
     "sort_relevance": "Релевантности",
@@ -987,6 +1005,9 @@ export const EXTRA = {
     "loginOff": "Загрузка через сайт пока не включена."
   },
   "ja": {
+    "uh_launchers": "ランチャー（1つ以上選択）",
+    "uh_needLauncher": "このHUDには少なくとも1つのランチャーを選択してください。",
+    "hud_launchers": "対応ランチャー",
     "search": "Modを検索...",
     "sortBy": "並べ替え:",
     "sort_relevance": "関連度",
@@ -1097,6 +1118,9 @@ export const EXTRA = {
     "loginOff": "サイトからの投稿はまだ有効になっていません。"
   },
   "ko": {
+    "uh_launchers": "런처 (하나 이상 선택)",
+    "uh_needLauncher": "이 HUD에 대해 런처를 하나 이상 선택하세요.",
+    "hud_launchers": "지원 런처",
     "search": "모드 검색...",
     "sortBy": "정렬 기준:",
     "sort_relevance": "관련도",
@@ -1207,6 +1231,9 @@ export const EXTRA = {
     "loginOff": "사이트에서 올리기는 아직 활성화되지 않았습니다."
   },
   "zh_cn": {
+    "uh_launchers": "启动器（可多选）",
+    "uh_needLauncher": "请至少选择一个此HUD适用的启动器。",
+    "hud_launchers": "适用于",
     "search": "搜索模组...",
     "sortBy": "排序方式：",
     "sort_relevance": "相关度",
@@ -1317,6 +1344,9 @@ export const EXTRA = {
     "loginOff": "暂未启用从网站上传。"
   },
   "tr": {
+    "uh_launchers": "Başlatıcılar (bir veya daha fazla seçin)",
+    "uh_needLauncher": "Bu HUD için en az bir başlatıcı seçin.",
+    "hud_launchers": "Şununla çalışır",
     "search": "Mod ara...",
     "sortBy": "Sıralama:",
     "sort_relevance": "Alaka",
