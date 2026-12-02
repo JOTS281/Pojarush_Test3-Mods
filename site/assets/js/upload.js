@@ -1,4 +1,4 @@
-import { ICONS, auth, chrome, config, esc, fmtSize, iconUrl, loadIndex, safeUrl, sheet, sideTag, t, typeTag } from "./core.js";
+import { ICONS, auth, chrome, config, esc, fmtSize, iconUrl, kindSwitch, loadIndex, safeUrl, sheet, sideTag, t, typeTag } from "./core.js";
 import { MIB, bindFields, setLicense, fieldsHtml, newState, paintCats, paintDesc, paintGallery, payload, sendPR, setIcon, showError, stepsView, validateFields } from "./form.js";
 import { readHmod } from "./hmod.js";
 
@@ -13,6 +13,7 @@ function notice(html, error = false) {
 
 function form() {
   app.innerHTML = `
+    ${kindSwitch("mod")}
     <h1>${esc(t("up_title"))}</h1>
     <form class="form" id="form" novalidate>
       <div>

@@ -7,8 +7,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from PIL import Image
 
@@ -22,17 +23,22 @@ MIB = 1 << 20
 IMAGE_RE = r"(png|jpe?g|webp)"
 ICON_TARGET = 128
 FILE_RE = re.compile(rf"^(icon|description-image|gallery-[1-5])\.{IMAGE_RE}$")
+HUD_IMAGE_RE = re.compile(rf"^preview-[1-5]\.{IMAGE_RE}$")
 TEXT_FILES = {
     "submissions": {"mod.hmod", "submission.json", "description.md"},
     "edits": {"edit.json", "description.md"},
+    "huds": {"controls.json", "icons.zip", "meta.json"},
 }
-META_FILE = {"submissions": "submission.json", "edits": "edit.json"}
+META_FILE = {"submissions": "submission.json", "edits": "edit.json", "huds": "meta.json"}
 LIMITS = {
     "mod.hmod": CONFIG["maxModMiB"] * MIB,
     "submission.json": 64 * 1024,
     "edit.json": 64 * 1024,
     "description.md": 64 * 1024,
     "icon": CONFIG["maxIconMiB"] * MIB,
+    "controls.json": CONFIG["maxHudJsonMiB"] * MIB,
+    "icons.zip": CONFIG["maxHudZipMiB"] * MIB,
+    "meta.json": 64 * 1024,
 }
 
 REPO = os.environ["REPO"]
@@ -82,7 +88,7 @@ def blob(path, limit):
 
 def collect():
     files = pr_files()
-    roots = ("submissions/", "edits/")
+    roots = ("submissions/", "edits/", "huds/")
     inside = [(f, st) for f, st in files if f.startswith(roots)]
     outside = [f for f, _ in files if not f.startswith(roots)]
     if not inside:
@@ -90,7 +96,7 @@ def collect():
     if outside:
         if is_maintainer():
             return None
-        raise Reject("Only files in `submissions/<id>/` or `edits/<id>/` can be sent.")
+        raise Reject("Only files in `submissions/<id>/`, `edits/<id>/` or `huds/<id>/` can be sent.")
     kinds = {f.split("/")[0] for f, _ in inside}
     if len(kinds) != 1:
         raise Reject("Send either a submission or an edit, not both.")
@@ -104,7 +110,7 @@ def collect():
         name = path.split("/")[2]
         if status not in ("added", "modified"):
             raise Reject(f"`{path}`: {status}")
-        match = FILE_RE.match(name)
+        match = (HUD_IMAGE_RE if root == "huds" else FILE_RE).match(name)
         if match:
             key = name.rsplit(".", 1)[0]
         elif name in TEXT_FILES[root]:
@@ -403,6 +409,138 @@ def edit(mod_id, data, meta):
     output("delete_tags", " ".join(delete_tags))
 
 
+def check_controls(raw):
+    def refuse(_):
+        raise ValueError
+    try:
+        data = json.loads(raw.decode("utf-8"), parse_constant=refuse)
+    except (UnicodeDecodeError, ValueError, RecursionError):
+        raise Reject("`controls.json` is not valid JSON.")
+    if not isinstance(data, (dict, list)) or not data:
+        raise Reject("`controls.json` must be a non-empty JSON object or list.")
+
+
+def check_zip(raw):
+    try:
+        z = zipfile.ZipFile(io.BytesIO(raw))
+        infos = [i for i in z.infolist() if not i.is_dir()]
+    except (zipfile.BadZipFile, NotImplementedError, OSError):
+        raise Reject("`icons.zip` is not a valid ZIP file.")
+    if not infos:
+        raise Reject("The ZIP has no images.")
+    if len(infos) > 500:
+        raise Reject("The ZIP has more than 500 files.")
+    total = 0
+    for info in infos:
+        name = info.filename
+        path = PurePosixPath(name)
+        if name.startswith("/") or "\\" in name or ".." in path.parts or ":" in path.parts[0]:
+            raise Reject(f"Unsafe path in the ZIP: `{name[:80]}`.")
+        if path.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp") or path.name.startswith("."):
+            raise Reject(f"The ZIP must contain only PNG, JPEG or WEBP images. Found `{name[:80]}`.")
+        if info.flag_bits & 0x1:
+            raise Reject("The ZIP is encrypted.")
+        if info.file_size > 8 * MIB:
+            raise Reject(f"`{name[:80]}` is larger than 8 MiB.")
+        total += info.file_size
+        if total > 60 * MIB:
+            raise Reject("The ZIP expands to more than 60 MiB.")
+    for info in infos:
+        try:
+            img = Image.open(io.BytesIO(z.read(info)))
+            img.verify()
+        except Exception:
+            raise Reject(f"`{info.filename[:80]}` in the ZIP is not a valid image.")
+        if img.format not in ("PNG", "JPEG", "WEBP"):
+            raise Reject(f"`{info.filename[:80]}` in the ZIP must be PNG, JPEG or WEBP.")
+
+
+def hud(folder, data, meta):
+    if not ID_RE.match(folder):
+        raise Reject(f"Invalid HUD id `{folder}`: use lowercase letters, digits and `_`.")
+    reg_path = REGISTRY / "huds" / f"{folder}.json"
+    existing = json.loads(reg_path.read_text(encoding="utf-8")) if reg_path.exists() else None
+    if existing and AUTHOR.lower() not in [o.lower() for o in existing["owners"]]:
+        raise Reject(f"`{folder}` already exists and belongs to {', '.join(existing['owners'])}.")
+    assets = SITE / "huds" / folder
+    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+    if meta.get("delete") is True:
+        if not existing:
+            raise Reject("This HUD does not exist.")
+        reg_path.unlink()
+        shutil.rmtree(assets, ignore_errors=True)
+        output("result", "published")
+        output("message", f"{existing['name']} (HUD deleted)")
+        output("page", f"{SITE_URL}huds.html")
+        return
+
+    name = clean(meta.get("name"), 60, True)
+    summary = clean(meta.get("summary"), 160, True)
+    if not name:
+        raise Reject("The HUD needs a name.")
+    if not summary:
+        raise Reject("The HUD needs a short summary.")
+    description = clean(meta.get("description"), 20000)
+    if "controls.json" not in data:
+        raise Reject("`controls.json` is missing.")
+    previews = sorted(k for k in data if k.startswith("preview-"))
+    if not previews:
+        raise Reject("A HUD image is required.")
+
+    controls = data["controls.json"][1]
+    check_controls(controls)
+    icons = data.get("icons.zip", (None, None))[1]
+    if icons is not None:
+        check_zip(icons)
+
+    files = {f"{folder}.json": controls}
+    if icons is not None:
+        files[f"{folder}-icons.zip"] = icons
+    keep = set(files)
+    images = []
+    for key in previews:
+        img = open_image(data[key][1], "HUD image")
+        if min(img.size) < 200:
+            raise Reject("HUD images must be at least 200 px on each side.")
+        raw = webp_bytes(img, 1280)
+        images.append((f"p-{digest(raw)}.webp", raw))
+        if not images[1:]:
+            thumb = webp_bytes(img, 640)
+            images.append((f"t-{digest(thumb)}.webp", thumb))
+    for fname, raw in [*files.items(), *images]:
+        keep.add(fname)
+    sync_files(assets, "*", keep)
+    assets.mkdir(parents=True, exist_ok=True)
+    for fname, raw in [*files.items(), *images]:
+        (assets / fname).write_bytes(raw)
+
+    def file_info(fname):
+        raw = files[fname]
+        return {"path": f"huds/{folder}/{fname}", "size": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+    thumb_name = images[1][0]
+    record = {
+        "id": folder,
+        "name": name,
+        "summary": summary,
+        "description": description,
+        "owners": existing["owners"] if existing else [AUTHOR],
+        "files": {
+            "controls": file_info(f"{folder}.json"),
+            "icons": file_info(f"{folder}-icons.zip") if icons is not None else None,
+        },
+        "previews": [f"huds/{folder}/{n}" for n, _ in images if n.startswith("p-")],
+        "thumb": f"huds/{folder}/{thumb_name}",
+        "created": existing["created"] if existing else now,
+        "updated": now,
+    }
+    write_json(reg_path, record)
+    output("result", "published")
+    output("message", f"HUD {name}")
+    output("page", f"{SITE_URL}hud.html?id={folder}")
+
+
 def main():
     collected = collect()
     if collected is None:
@@ -410,6 +548,9 @@ def main():
         return
     root, folder, data = collected
     meta = read_meta(data, root)
+    if root == "huds":
+        hud(folder, data, meta)
+        return
     if root == "edits":
         edit(folder, data, meta)
         return

@@ -239,3 +239,15 @@ main { max-width: 1160px; margin: 0 auto; padding: 8px 16px 0; }
 .panel.danger p { margin: 0; }
 .tutorial { margin: 0; padding-left: 22px; display: grid; gap: 10px; color: #cfcfd6; }
 .notice h2 { margin: 24px 0 10px; font-size: 1.15rem; }
+
+.seg { display: flex; gap: 4px; padding: 4px; margin-bottom: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-l); }
+.seg a { flex: 1; text-align: center; padding: 11px 0; border-radius: calc(var(--radius-l) - 4px); color: var(--muted); font-weight: 700; text-decoration: none; }
+.seg a[aria-selected="true"] { background: var(--brand); color: #fff; }
+.bottom-nav button svg { width: 28px; height: 28px; }
+.page-title { margin: 4px 0 14px; font-size: 1.5rem; }
+.hud-cover { border-radius: var(--radius-l); overflow: hidden; border: 1px solid var(--line); background: var(--raised); cursor: zoom-in; }
+.hud-cover img { width: 100%; max-height: 360px; object-fit: contain; display: block; background: #000; }
+.hud-name { margin: 16px 0 4px; font-size: 1.7rem; overflow-wrap: anywhere; }
+.hud-summary { margin: 0 0 4px; color: #c6c6cd; }
+.btn.big { min-height: 56px; padding: 0 32px; font-size: 1.05rem; }
+.hud-body { grid-template-columns: 1fr; }

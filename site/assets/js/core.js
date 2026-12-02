@@ -219,7 +219,60 @@ const STRINGS = {
     edit_cancel: "Cancel",
     edit_lastVersion: "This is the only version. To remove it, delete the whole mod page.",
     edit_deleted: "Deleted. The site updates in a few minutes.",
-    edit_step_delete: "Checking and deleting (1 to 5 minutes)"
+    edit_step_delete: "Checking and deleting (1 to 5 minutes)",
+    nav_search: "Search",
+    search_pick: "What do you want to find?",
+    kind_mods: "Mods",
+    kind_huds: "HUDs",
+    kind_mod: "Mod",
+    kind_hud: "HUD",
+    huds_title: "HUDs",
+    huds_search: "Search HUDs...",
+    huds_none: "No HUDs yet. Be the first to upload one.",
+    huds_noResults: "No HUDs match this search.",
+    huds_sort_newest: "Newest",
+    huds_sort_updated: "Recently updated",
+    huds_sort_name: "Name",
+    hud_notFound: "This HUD does not exist.",
+    hud_notFoundWait: "If the HUD was just posted, it takes less than 5 minutes to appear.",
+    hud_download: "Download",
+    hud_dlTitle: "Download {name}",
+    hud_dlControls: "HUD controls (.json)",
+    hud_dlIcons: "Icon images (.zip)",
+    hud_dlHint: "The .json holds the HUD controls and the .zip holds its icon images. Download both and keep them together.",
+    hud_images: "Images",
+    hud_update: "Update HUD",
+    hud_delete: "Delete HUD",
+    hud_confirmDelete: "Delete the HUD {name}, with its files and images? This cannot be undone. Type the HUD id ({id}) to confirm.",
+    hud_deleted: "Deleted. The site updates in a few minutes.",
+    uh_title: "Upload a HUD",
+    uh_name: "Name",
+    uh_idLabel: "Id: {id}",
+    uh_summary: "Short description",
+    uh_description: "Description (optional, Markdown)",
+    uh_controls: "HUD controls (.json file)",
+    uh_controlsPick: "Choose the .json file",
+    uh_icons: "Icon images (.zip file, optional)",
+    uh_iconsPick: "Choose the .zip file",
+    uh_zipLimit: "Up to {n} MiB. Only PNG, JPEG or WEBP images.",
+    uh_jsonLimit: "Up to {n} MiB.",
+    uh_images: "HUD images (required)",
+    uh_imagesHint: "At least 1 image, up to {n}. The first one is the cover.",
+    uh_addImage: "Add image",
+    uh_submit: "Post HUD",
+    uh_needName: "Give the HUD a name using letters or digits.",
+    uh_needSummary: "Write a short description.",
+    uh_needControls: "Choose the .json file with the HUD controls.",
+    uh_needImage: "Add at least 1 HUD image. It is required.",
+    uh_badJson: "{file} is not a valid .json file with controls.",
+    uh_notJson: "The controls file must be a .json file.",
+    uh_notZip: "The icons file must be a .zip file.",
+    uh_tooBigFile: "{file} is larger than {n} MiB.",
+    uh_notOwner: "The id {id} already belongs to {owners}. Choose another name.",
+    uh_updating: "You already published this HUD. Posting replaces its files, so choose the files and images again.",
+    uh_done: "HUD sent. It appears on the site in less than 5 minutes.",
+    uh_openPage: "Open HUD page",
+    uh_another: "Upload another HUD"
   },
   pt_br: {
     search: "Pesquisar mods...",
@@ -439,7 +492,60 @@ const STRINGS = {
     edit_cancel: "Cancelar",
     edit_lastVersion: "Esta é a única versão. Para removê-la, exclua a página inteira do mod.",
     edit_deleted: "Excluído. O site atualiza em alguns minutos.",
-    edit_step_delete: "Verificando e excluindo (1 a 5 minutos)"
+    edit_step_delete: "Verificando e excluindo (1 a 5 minutos)",
+    nav_search: "Pesquisar",
+    search_pick: "O que você quer encontrar?",
+    kind_mods: "Mods",
+    kind_huds: "HUDs",
+    kind_mod: "Mod",
+    kind_hud: "HUD",
+    huds_title: "HUDs",
+    huds_search: "Pesquisar HUDs...",
+    huds_none: "Ainda não há HUDs. Seja o primeiro a enviar um.",
+    huds_noResults: "Nenhuma HUD corresponde a esta pesquisa.",
+    huds_sort_newest: "Mais novas",
+    huds_sort_updated: "Atualizadas recentemente",
+    huds_sort_name: "Nome",
+    hud_notFound: "Esta HUD não existe.",
+    hud_notFoundWait: "Se a HUD acabou de ser postada, ela leva menos de 5 minutos para aparecer.",
+    hud_download: "Baixar",
+    hud_dlTitle: "Baixar {name}",
+    hud_dlControls: "Controles da HUD (.json)",
+    hud_dlIcons: "Imagens dos ícones (.zip)",
+    hud_dlHint: "O .json guarda os controles da HUD e o .zip guarda as imagens dos ícones dela. Baixe os dois e mantenha juntos.",
+    hud_images: "Imagens",
+    hud_update: "Atualizar HUD",
+    hud_delete: "Excluir HUD",
+    hud_confirmDelete: "Excluir a HUD {name}, com os arquivos e as imagens? Isso não pode ser desfeito. Digite o id da HUD ({id}) para confirmar.",
+    hud_deleted: "Excluída. O site atualiza em alguns minutos.",
+    uh_title: "Enviar uma HUD",
+    uh_name: "Nome",
+    uh_idLabel: "Id: {id}",
+    uh_summary: "Descrição curta",
+    uh_description: "Descrição (opcional, Markdown)",
+    uh_controls: "Controles da HUD (arquivo .json)",
+    uh_controlsPick: "Escolher o arquivo .json",
+    uh_icons: "Imagens dos ícones (arquivo .zip, opcional)",
+    uh_iconsPick: "Escolher o arquivo .zip",
+    uh_zipLimit: "Até {n} MiB. Somente imagens PNG, JPEG ou WEBP.",
+    uh_jsonLimit: "Até {n} MiB.",
+    uh_images: "Imagens da HUD (obrigatório)",
+    uh_imagesHint: "Pelo menos 1 imagem, até {n}. A primeira é a capa.",
+    uh_addImage: "Adicionar imagem",
+    uh_submit: "Postar HUD",
+    uh_needName: "Dê um nome à HUD usando letras ou números.",
+    uh_needSummary: "Escreva uma descrição curta.",
+    uh_needControls: "Escolha o arquivo .json com os controles da HUD.",
+    uh_needImage: "Adicione pelo menos 1 imagem da HUD. Ela é obrigatória.",
+    uh_badJson: "{file} não é um arquivo .json de controles válido.",
+    uh_notJson: "O arquivo de controles precisa ser .json.",
+    uh_notZip: "O arquivo dos ícones precisa ser .zip.",
+    uh_tooBigFile: "{file} tem mais de {n} MiB.",
+    uh_notOwner: "O id {id} já pertence a {owners}. Escolha outro nome.",
+    uh_updating: "Você já publicou esta HUD. Postar de novo substitui os arquivos, então escolha os arquivos e as imagens outra vez.",
+    uh_done: "HUD enviada. Ela aparece no site em menos de 5 minutos.",
+    uh_openPage: "Abrir página da HUD",
+    uh_another: "Enviar outra HUD"
   }
 };
 
@@ -616,6 +722,20 @@ export function loadIndex() {
     return r.json();
   });
   return indexPromise;
+}
+
+let hudsPromise;
+export function loadHuds() {
+  hudsPromise ??= fetch("huds.json", { cache: "no-cache" })
+    .then(r => (r.ok ? r.json() : { huds: [] }))
+    .then(d => (Array.isArray(d.huds) ? d.huds : []));
+  return hudsPromise;
+}
+
+export function kindSwitch(active) {
+  return `<div class="seg" role="tablist">
+    <a role="tab" href="upload.html" aria-selected="${active === "mod"}">${esc(t("kind_mod"))}</a>
+    <a role="tab" href="upload-hud.html" aria-selected="${active === "hud"}">${esc(t("kind_hud"))}</a></div>`;
 }
 
 export function localized(p) {
@@ -796,10 +916,16 @@ export function chrome(active) {
   nav.setAttribute("aria-label", "Pojarush Mods");
   const cur = k => (k === active ? ' aria-current="page"' : "");
   nav.innerHTML = `
-    <a href="./" aria-label="${esc(t("nav_home"))}"${cur("home")}>${ICONS.home}</a>
+    <button type="button" data-a="search" aria-label="${esc(t("nav_search"))}"${cur("search")}>${ICONS.search}</button>
     <a href="upload.html" class="upload" aria-label="${esc(t("nav_upload"))}"${cur("upload")}>${ICONS.plus}</a>
     <a href="${user ? esc(profileHref(user.login)) : "#"}" data-a="account" aria-label="${esc(t("nav_account"))}"${cur("profile")}>${user?.avatar_url
       ? `<img class="avatar" src="${esc(user.avatar_url)}" alt="">` : ICONS.user}</a>`;
+  nav.querySelector('[data-a="search"]').onclick = () => {
+    const pick = sheet(`<h2>${esc(t("search_pick"))}</h2>
+      <a class="btn primary" href="./?focus=1">${esc(t("kind_mods"))}</a>
+      <a class="btn primary" href="huds.html?focus=1">${esc(t("kind_huds"))}</a>`);
+    pick.el.querySelectorAll("a").forEach(a => a.addEventListener("click", pick.close));
+  };
   if (!user) nav.querySelector('[data-a="account"]').addEventListener("click", e => { e.preventDefault(); accountSheet(); });
   document.body.append(nav);
 

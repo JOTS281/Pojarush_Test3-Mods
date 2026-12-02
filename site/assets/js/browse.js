@@ -20,7 +20,7 @@ const state = {
   filtersOpen: false
 };
 
-chrome(owner ? "mine" : params.get("focus") ? "search" : "home");
+chrome(owner ? "mine" : "search");
 let mods = [];
 let cfg;
 

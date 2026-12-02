@@ -49,6 +49,8 @@ def main():
         "revoked": load_revoked(),
     }
     write_json(out / "index.json", index)
+    huds = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "registry" / "huds").glob("*.json"))]
+    write_json(out / "huds.json", {"schema": 1, "generated": index["generated"], "huds": huds})
     inspect = os.environ.get("INSPECT")
     if inspect:
         proc = subprocess.run([inspect, "index", str(out / "index.json")], capture_output=True, text=True)

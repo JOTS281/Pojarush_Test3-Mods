@@ -48,7 +48,7 @@ function imageSize(file) {
   });
 }
 
-async function checkImage(cfg, file, minSide, tooSmall = "up_tooSmall") {
+export async function checkImage(cfg, file, minSide, tooSmall = "up_tooSmall") {
   if (!IMAGE_TYPES[file.type]) return `${file.name}: PNG, JPEG, WEBP`;
   if (file.size > cfg.maxImageMiB * MIB) return t("up_tooBig", { file: file.name, n: cfg.maxImageMiB });
   const size = await imageSize(file);
