@@ -5,7 +5,7 @@ chrome("upload");
 const app = document.getElementById("app");
 const editId = new URLSearchParams(location.search).get("id") || "";
 let cfg, huds, existing;
-const s = { controls: null, icons: null, images: [], busy: false };
+const s = { controls: null, icons: null, images: [], launchers: new Set(), busy: false };
 
 function notice(html, error = false) {
   app.innerHTML = `<div class="notice box${error ? " error" : ""}">${html}</div>`;
@@ -38,6 +38,11 @@ function form() {
         <label for="description">${esc(t("uh_description"))}</label>
         <textarea id="description" maxlength="20000">${esc(existing?.description || "")}</textarea>
       </div>
+      <fieldset class="launcher-pick">
+        <legend class="label">${esc(t("uh_launchers"))}</legend>
+        ${(cfg.launchers || []).map(l => `<label class="l-opt"><input type="checkbox" value="${esc(l.id)}"${s.launchers.has(l.id) ? " checked" : ""}>
+          <img class="l-icon" src="${esc(l.icon)}" alt=""><span>${esc(l.name)}</span></label>`).join("")}
+      </fieldset>
       <div>
         <span class="label">${esc(t("uh_controls"))}</span>
         <label class="drop">${ICONS.upload}<span id="controlsText">${esc(t("uh_controlsPick"))}</span>
@@ -66,6 +71,10 @@ function form() {
   };
   name.addEventListener("input", hint);
   hint();
+  app.querySelector(".launcher-pick").addEventListener("change", e => {
+    if (e.target.checked) s.launchers.add(e.target.value);
+    else s.launchers.delete(e.target.value);
+  });
   app.querySelector("#controls").onchange = e => pickControls(e.target.files[0]);
   app.querySelector("#icons").onchange = e => pickIcons(e.target.files[0]);
   app.querySelector("#imageInput").onchange = e => addImages([...e.target.files]);
@@ -140,11 +149,12 @@ async function post() {
   if (!id || !name) return showError(app, t("uh_needName"));
   if (taken && !taken.owners.some(o => o.toLowerCase() === me)) return showError(app, t("uh_notOwner", { id, owners: taken.owners.join(", ") }));
   if (!summary) return showError(app, t("uh_needSummary"));
+  if (!s.launchers.size) return showError(app, t("uh_needLauncher"));
   if (!s.controls) return showError(app, t("uh_needControls"));
   if (!s.images.length) return showError(app, t("uh_needImage"));
   s.busy = true;
   const text = v => new TextEncoder().encode(v).buffer;
-  const meta = { name, summary, description: app.querySelector("#description").value.trim() };
+  const meta = { name, summary, description: app.querySelector("#description").value.trim(), launchers: [...s.launchers] };
   const files = [["controls.json", await s.controls.arrayBuffer()], ["meta.json", text(JSON.stringify(meta, null, 2) + "\n")]];
   if (s.icons) files.push(["icons.zip", await s.icons.arrayBuffer()]);
   for (const [i, im] of s.images.entries()) files.push([`preview-${i + 1}.${IMAGE_TYPES[im.file.type]}`, await im.file.arrayBuffer()]);
@@ -181,7 +191,7 @@ async function post() {
   }
   if (editId) {
     const h = huds.find(x => x.id === editId);
-    if (h?.owners.some(o => o.toLowerCase() === auth.user.login.toLowerCase())) existing = h;
+    if (h?.owners.some(o => o.toLowerCase() === auth.user.login.toLowerCase())) { existing = h; s.launchers = new Set(h.launchers || []); }
   }
   form();
 })();

@@ -272,7 +272,10 @@ const STRINGS = {
     uh_updating: "You already published this HUD. Posting replaces its files, so choose the files again. An updated HUD image is required: add a new or changed image.",
     uh_done: "HUD sent. It appears on the site in less than 5 minutes.",
     uh_openPage: "Open HUD page",
-    uh_another: "Upload another HUD"
+    uh_another: "Upload another HUD",
+    uh_launchers: "Launchers (select one or more)",
+    uh_needLauncher: "Select at least one launcher for this HUD.",
+    hud_launchers: "Works on"
   },
   pt_br: {
     search: "Pesquisar mods...",
@@ -545,7 +548,10 @@ const STRINGS = {
     uh_updating: "Você já publicou esta HUD. Postar de novo substitui os arquivos, então escolha os arquivos outra vez. É obrigatório enviar a foto atualizada da HUD: adicione uma imagem nova ou alterada.",
     uh_done: "HUD enviada. Ela aparece no site em menos de 5 minutos.",
     uh_openPage: "Abrir página da HUD",
-    uh_another: "Enviar outra HUD"
+    uh_another: "Enviar outra HUD",
+    uh_launchers: "Launchers (selecione um ou mais)",
+    uh_needLauncher: "Selecione pelo menos um launcher para esta HUD.",
+    hud_launchers: "Funciona em"
   }
 };
 
@@ -914,10 +920,11 @@ export function chrome(active) {
   const nav = document.createElement("nav");
   nav.className = "bottom-nav";
   nav.setAttribute("aria-label", "Pojarush Mods");
+  const hudPage = /(?:^|\/)(?:huds?|upload-hud)\.html$/.test(location.pathname);
   const cur = k => (k === active ? ' aria-current="page"' : "");
   nav.innerHTML = `
     <button type="button" data-a="search" aria-label="${esc(t("nav_search"))}"${cur("search")}>${ICONS.search}</button>
-    <a href="upload.html" class="upload" aria-label="${esc(t("nav_upload"))}"${cur("upload")}>${ICONS.plus}</a>
+    <a href="${hudPage ? "upload-hud.html" : "upload.html"}" class="upload" aria-label="${esc(t(hudPage ? "uh_title" : "nav_upload"))}"${cur("upload")}>${ICONS.plus}</a>
     <a href="${user ? esc(profileHref(user.login)) : "#"}" data-a="account" aria-label="${esc(t("nav_account"))}"${cur("profile")}>${user?.avatar_url
       ? `<img class="avatar" src="${esc(user.avatar_url)}" alt="">` : ICONS.user}</a>`;
   nav.querySelector('[data-a="search"]').onclick = () => {

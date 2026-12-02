@@ -1,4 +1,4 @@
-import { ICONS, auth, avatarUrl, chrome, config, creator, esc, fmtAgo, fmtSize, loadHuds, markdown, profileHref, sheet, t } from "./core.js";
+import { ICONS, auth, avatarUrl, chrome, config, creator, esc, fmtAgo, fmtNumber, fmtSize, loadHuds, markdown, profileHref, sheet, t } from "./core.js";
 import { sendPR, stepsView } from "./form.js";
 
 chrome("");
@@ -18,7 +18,7 @@ function lightbox(src) {
 }
 
 function fileLink(label, f, name) {
-  return `<a class="btn primary" href="${esc(f.path)}?v=${esc(f.sha256.slice(0, 10))}" download="${esc(name)}">${ICONS.download}<span>${esc(label)} · ${esc(fmtSize(f.size))}</span></a>`;
+  return `<a class="btn primary" href="${esc(f.url || `${f.path}?v=${f.sha256.slice(0, 10)}`)}" download="${esc(name)}">${ICONS.download}<span>${esc(label)} · ${esc(fmtSize(f.size))}</span></a>`;
 }
 
 function downloadSheet(h) {
@@ -55,6 +55,12 @@ function confirmDelete(h, cfg) {
   };
 }
 
+function launcherChips(h, cfg) {
+  const list = (h.launchers || []).map(id => (cfg.launchers || []).find(l => l.id === id)).filter(Boolean);
+  return list.length ? `<div class="l-chips" aria-label="${esc(t("hud_launchers"))}"><span class="muted">${esc(t("hud_launchers"))}</span>
+    ${list.map(l => `<span class="l-chip"><img src="${esc(l.icon)}" alt="">${esc(l.name)}</span>`).join("")}</div>` : "";
+}
+
 function render(h, cfg) {
   const who = creator(h);
   const me = auth.user?.login?.toLowerCase();
@@ -67,10 +73,11 @@ function render(h, cfg) {
     <div class="mod-bar">
       <button type="button" class="btn primary big" id="dl">${ICONS.download}<span>${esc(t("hud_download"))}</span></button>
     </div>
-    <div class="mod-stats"><span class="stat">${ICONS.clock}${esc(t("updatedAgo", { t: fmtAgo(h.updated) }))}</span></div>
+    <div class="mod-stats"><span class="stat">${ICONS.download}${esc(t("downloads", { n: fmtNumber(h.downloads || 0) }))}</span><span class="dotsep"></span><span class="stat">${ICONS.clock}${esc(t("updatedAgo", { t: fmtAgo(h.updated) }))}</span></div>
     ${who ? `<a class="creator" href="${esc(profileHref(who))}">
       <img class="avatar-m" src="${esc(avatarUrl(who, 96))}" alt="">
       <span><small>${esc(t("creator"))}</small><strong>${esc(who)}</strong></span></a>` : ""}
+    ${launcherChips(h, cfg)}
     ${h.description ? `<section class="panel md">${markdown(h.description)}</section>` : ""}
     ${h.previews.length > 1 ? `<section class="panel"><h3>${esc(t("hud_images"))}</h3>
       <div class="g-view">${h.previews.map(p => `<button type="button" class="g-thumb" data-src="${esc(p)}"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join("")}</div></section>` : ""}

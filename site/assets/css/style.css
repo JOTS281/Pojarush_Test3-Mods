@@ -251,3 +251,15 @@ main { max-width: 1160px; margin: 0 auto; padding: 8px 16px 0; }
 .hud-summary { margin: 0 0 4px; color: #c6c6cd; }
 .btn.big { min-height: 56px; padding: 0 32px; font-size: 1.05rem; }
 .hud-body { grid-template-columns: 1fr; }
+
+.l-icon { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; flex: none; background: var(--raised); }
+.l-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.l-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
+.l-chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 0.92rem; }
+.l-chip img { width: 22px; height: 22px; border-radius: 6px; }
+.launcher-pick { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.launcher-pick legend { padding: 0; margin-bottom: 8px; }
+.l-opt { display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); cursor: pointer; font-weight: 600; }
+.l-opt:has(input:checked) { border-color: var(--brand-hi); background: #1d1228; }
+.l-opt input { width: 20px; height: 20px; accent-color: var(--brand-hi); flex: none; }
+.l-opt .l-icon { width: 32px; height: 32px; border-radius: 8px; }

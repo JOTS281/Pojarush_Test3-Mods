@@ -50,6 +50,10 @@ def main():
     }
     write_json(out / "index.json", index)
     huds = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "registry" / "huds").glob("*.json"))]
+    for h in huds:
+        controls = h["files"]["controls"]
+        name = controls.get("name") or controls["path"].rsplit("/", 1)[-1]
+        h["downloads"] = counts.get((f"hud-{h['id']}", name), 0)
     write_json(out / "huds.json", {"schema": 1, "generated": index["generated"], "huds": huds})
     inspect = os.environ.get("INSPECT")
     if inspect:

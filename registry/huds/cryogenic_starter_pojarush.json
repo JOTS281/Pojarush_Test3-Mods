@@ -19,5 +19,9 @@
   ],
   "thumb": "huds/cryogenic_starter_pojarush/t-a77fb657a6.webp",
   "created": "2026-12-02T20:45:27Z",
-  "updated": "2026-12-02T20:45:27Z"
+  "updated": "2026-12-02T20:45:27Z",
+  "launchers": [
+    "cryogenic",
+    "pojarush"
+  ]
 }

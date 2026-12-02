@@ -1,4 +1,4 @@
-import { ICONS, auth, avatarUrl, chrome, config, creator, esc, fmtAgo, loadHuds, t } from "./core.js";
+import { ICONS, avatarUrl, chrome, config, creator, esc, fmtAgo, fmtNumber, loadHuds, t } from "./core.js";
 
 chrome("search");
 const app = document.getElementById("app");
@@ -10,6 +10,7 @@ const state = {
   owner: params.get("owner") || ""
 };
 let huds = [];
+let launchers = [];
 
 function norm(s) {
   return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -30,6 +31,11 @@ function filtered() {
   return list.sort(by);
 }
 
+function launcherIcons(h) {
+  return (h.launchers || []).map(id => launchers.find(l => l.id === id)).filter(Boolean)
+    .map(l => `<img class="l-icon" src="${esc(l.icon)}" alt="${esc(l.name)}" title="${esc(l.name)}" loading="lazy">`).join("");
+}
+
 function hudCard(h) {
   const who = creator(h);
   return `<a class="card" href="hud.html?id=${encodeURIComponent(h.id)}">
@@ -37,7 +43,8 @@ function hudCard(h) {
     <div class="card-body hud-body">
       <h2 class="card-title">${esc(h.name)}${who ? `<span class="by"><span class="who"><img class="mini-avatar" src="${esc(avatarUrl(who, 48))}" alt="" loading="lazy">${esc(who)}</span></span>` : ""}</h2>
       <p class="card-summary">${esc(h.summary)}</p>
-      <div class="card-stats"><span class="stat">${ICONS.clock}${esc(t("updatedAgo", { t: fmtAgo(h.updated) }))}</span></div>
+      <div class="l-row">${launcherIcons(h)}</div>
+      <div class="card-stats"><span class="stat">${ICONS.download}${esc(t("downloads", { n: fmtNumber(h.downloads || 0) }))}</span><span class="stat">${ICONS.clock}${esc(t("updatedAgo", { t: fmtAgo(h.updated) }))}</span></div>
     </div>
   </a>`;
 }
@@ -46,7 +53,7 @@ function update() {
   const list = filtered();
   const results = app.querySelector("#results");
   results.innerHTML = !huds.length
-    ? `<div class="empty">${esc(t("huds_none"))}<p><a class="btn primary" href="upload-hud.html">${esc(t("nav_upload"))}</a></p></div>`
+    ? `<div class="empty">${esc(t("huds_none"))}<p><a class="btn primary" href="upload-hud.html">${esc(t("uh_title"))}</a></p></div>`
     : list.length ? list.map(hudCard).join("") : `<div class="empty">${esc(t("huds_noResults"))}</div>`;
   app.querySelector("#sortLabel").textContent = t(`huds_sort_${state.sort}`);
   const p = new URLSearchParams();
@@ -58,7 +65,7 @@ function update() {
 
 (async () => {
   try {
-    await config();
+    launchers = (await config()).launchers || [];
     huds = await loadHuds();
   } catch {
     app.innerHTML = `<div class="notice box error">${esc(t("loadError"))}</div>`;

@@ -34,5 +34,57 @@
     "transportation",
     "utility",
     "worldgen"
+  ],
+  "launchers": [
+    {
+      "id": "zalith",
+      "name": "Zalith Launcher",
+      "icon": "assets/launchers/zalith.webp"
+    },
+    {
+      "id": "zalith2",
+      "name": "Zalith Launcher 2",
+      "icon": "assets/launchers/zalith2.webp"
+    },
+    {
+      "id": "pojav",
+      "name": "PojavLauncher",
+      "icon": "assets/launchers/pojav.webp"
+    },
+    {
+      "id": "glowworm",
+      "name": "Pojav Glow Worm",
+      "icon": "assets/launchers/glowworm.webp"
+    },
+    {
+      "id": "pojarush",
+      "name": "Pojarush_Test3",
+      "icon": "assets/launchers/pojarush.webp"
+    },
+    {
+      "id": "cryogenic",
+      "name": "Cryogenic",
+      "icon": "assets/launchers/cryogenic.webp"
+    },
+    {
+      "id": "nivora",
+      "name": "Nivora Launcher",
+      "icon": "assets/launchers/nivora.webp"
+    },
+    {
+      "id": "fcl",
+      "name": "Fold Craft Launcher",
+      "icon": "assets/launchers/fcl.webp"
+    },
+    {
+      "id": "droidbridge",
+      "name": "Droid Bridge",
+      "icon": "assets/launchers/droidbridge.webp"
+    },
+    {
+      "id": "mojo",
+      "name": "Mojo Launcher",
+      "icon": "assets/launchers/mojo.webp"
+    }
   ]
 }

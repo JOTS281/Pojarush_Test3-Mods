@@ -471,6 +471,7 @@ def hud(folder, data, meta):
         reg_path.unlink()
         shutil.rmtree(assets, ignore_errors=True)
         output("result", "published")
+        output("delete_tags", f"hud-{folder}")
         output("message", f"{existing['name']} (HUD deleted)")
         output("page", f"{SITE_URL}huds.html")
         return
@@ -482,6 +483,13 @@ def hud(folder, data, meta):
     if not summary:
         raise Reject("The HUD needs a short summary.")
     description = clean(meta.get("description"), 20000)
+    valid = [x["id"] for x in CONFIG["launchers"]]
+    chosen = meta.get("launchers")
+    if not isinstance(chosen, list) or not chosen:
+        raise Reject("Select at least one launcher for this HUD.")
+    if any(not isinstance(x, str) or x not in valid for x in chosen):
+        raise Reject("Unknown launcher selected.")
+    launchers = [x for x in valid if x in chosen]
     if "controls.json" not in data:
         raise Reject("`controls.json` is missing.")
     previews = sorted(k for k in data if k.startswith("preview-"))
@@ -497,7 +505,7 @@ def hud(folder, data, meta):
     files = {f"{folder}.json": controls}
     if icons is not None:
         files[f"{folder}-icons.zip"] = icons
-    keep = set(files)
+    keep = set()
     images = []
     for key in previews:
         img = open_image(data[key][1], "HUD image")
@@ -513,16 +521,19 @@ def hud(folder, data, meta):
         new_names = {n for n, _ in images if n.startswith("p-")}
         if new_names <= old_names:
             raise Reject("To update a HUD you must send an updated HUD image. The image sent is the same as the current one.")
-    for fname, raw in [*files.items(), *images]:
+    for fname, raw in images:
         keep.add(fname)
     sync_files(assets, "*", keep)
     assets.mkdir(parents=True, exist_ok=True)
-    for fname, raw in [*files.items(), *images]:
+    for fname, raw in images:
         (assets / fname).write_bytes(raw)
+
+    tag = f"hud-{folder}"
 
     def file_info(fname):
         raw = files[fname]
-        return {"path": f"huds/{folder}/{fname}", "size": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        return {"name": fname, "url": f"https://github.com/{REPO}/releases/download/{tag}/{fname}",
+                "size": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
 
     thumb_name = images[1][0]
     record = {
@@ -535,12 +546,27 @@ def hud(folder, data, meta):
             "controls": file_info(f"{folder}.json"),
             "icons": file_info(f"{folder}-icons.zip") if icons is not None else None,
         },
+        "launchers": launchers,
         "previews": [f"huds/{folder}/{n}" for n, _ in images if n.startswith("p-")],
         "thumb": f"huds/{folder}/{thumb_name}",
         "created": existing["created"] if existing else now,
         "updated": now,
     }
     write_json(reg_path, record)
+    with tempfile.TemporaryDirectory() as tmp:
+        paths = []
+        for fname, raw in files.items():
+            (Path(tmp) / fname).write_bytes(raw)
+            paths.append(str(Path(tmp) / fname))
+        if subprocess.run(["gh", "release", "view", tag, "-R", REPO], capture_output=True).returncode == 0:
+            run(["gh", "release", "upload", tag, *paths, "-R", REPO, "--clobber"])
+            if icons is None:
+                subprocess.run(["gh", "release", "delete-asset", tag, f"{folder}-icons.zip", "-R", REPO, "-y"],
+                               capture_output=True)
+        else:
+            run(["gh", "release", "create", tag, *paths, "-R", REPO, "--target", "main",
+                 "--title", f"HUD {name}", "--notes", summary])
+            output("tag", tag)
     output("result", "published")
     output("message", f"HUD {name}")
     output("page", f"{SITE_URL}hud.html?id={folder}")
