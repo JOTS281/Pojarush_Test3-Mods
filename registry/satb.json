@@ -1,0 +1,57 @@
+{
+  "id": "satb",
+  "kind": "mod",
+  "name": "SATB",
+  "summary": "Add bars for saturation, exhaustion, and armor toughness! Ported By: @mizcanscripts",
+  "description": "⭐ Description\nInspired by AppleSkin Mod, This datapack adds saturation, exhaustion, and armor toughness bars to the game!\n\nYou can fully customize what bars to display in the settings menu (see commands section).\n\nℹ️ Bars Info:\nSaturation Bar: It shows how much food is left before the player's food starts to decay. It is like a secondary hunger bar.\n\nExhaustion Bar: Shows how long it takes for the food bar or saturation to decrease by one.\n\nArmor Toughness Bar: Explaining armor toughness is a bit complicated, but basically is an extra resistence. You can see more information in the wiki.\n\n🪄 Commands:\n/trigger satb_settings - Opens the personal settings menu, where you can activate or deactivate the bar display individually for yourself.\n\n/function satb:global_settings - Opens the operator settings. Can enable and disable global settings (force settings for everyone).\n\n/function satb:uninstall - Remove all scoreboards and data used by the datapack from the world",
+  "authors": [
+    "NodeNotJS"
+  ],
+  "owners": [
+    "mizcanscripts"
+  ],
+  "license": "MIT",
+  "source": "https://wanderstest3.github.io/Pojarush_Test3-Mods/mod.html?id=satb",
+  "icon": "https://wanderstest3.github.io/Pojarush_Test3-Mods/mods/satb/icon.png",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "published": "2026-12-02",
+      "api": "0.2",
+      "side": "both",
+      "capabilities": [
+        "registries"
+      ],
+      "game": "26.3",
+      "file": {
+        "name": "satb-1.0.0.hmod",
+        "url": "https://github.com/WandersTest3/Pojarush_Test3-Mods/releases/download/satb-1.0.0/satb-1.0.0.hmod",
+        "size": 27460,
+        "sha256": "f03f117ffd83350f91e1058f927e1ee434d7334b759c6340305d91c5c7afa4b1"
+      }
+    }
+  ],
+  "site": {
+    "categories": [
+      "adventure",
+      "food",
+      "utility"
+    ],
+    "icon_file": "mods/satb/icon.png",
+    "gallery": [
+      "mods/satb/g-1297b32967.webp"
+    ],
+    "featured": null,
+    "banner": null,
+    "description_image": null,
+    "like_issue": 15,
+    "min_pojarush": {
+      "1.0.0": "2.0.0"
+    },
+    "code": false,
+    "contact": {},
+    "translations": {},
+    "created": "2026-12-02T00:38:08Z",
+    "updated": "2026-12-02T00:38:08Z"
+  }
+}
