@@ -4,7 +4,7 @@ A site for `.hmod` mods for the Pojarush launcher: https://wanderstest3.github.i
 
 ## Make a mod
 
-A full tutorial for people and AI assistants (concepts, code and content mods, API cheat sheet, porting, publishing, limits and an AI playbook) is in [`docs/`](docs/README.md), with four tested examples in [`examples/`](examples) and the SDK copy in [`sdk/`](sdk/horizon-mod-sdk). AI assistants: read [`AGENTS.md`](AGENTS.md).
+A full tutorial for people and AI assistants (concepts, code and content mods, API cheat sheet, porting, publishing, limits and an AI playbook) is in [`docs/`](docs/README.md), with four tested examples in [`examples/`](examples) and the SDK copy in [`sdk/`](sdk/horizon-mod-sdk). AI assistants: read [`AGENTS.md`](AGENTS.md). The same pages are on the site as the **Guide** (`docs.html`), built from `docs/` on every site build; start with [`docs/11-what-mods-can-do.md`](docs/11-what-mods-can-do.md).
 
 ## How it works
 

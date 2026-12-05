@@ -20,6 +20,7 @@ If you are an AI reading this: start with [10 - AI playbook](10-ai-playbook.md),
 | 8 | [Publishing](08-publishing.md) | You are sending a mod to the Pojarush Mods site |
 | 9 | [Limits and missing features](09-limits-and-needs.md) | You must say what Pojarush cannot do yet, or what to ask the maintainer for |
 | 10 | [AI playbook](10-ai-playbook.md) | You are an AI assistant asked to make a mod, a port or a feasibility report |
+| 11 | [What mods can do](11-what-mods-can-do.md) | You want the whole picture first: how mods work, everything possible, and how to do each thing |
 
 ## Examples
 
@@ -46,6 +47,8 @@ All in the launcher repository, folder `horizon/mods/`
 | `pojarush-fps` | HUD text that can be dragged, scaled and always visible |
 | `pojarush-modmenu` | `ui` entity widgets, columns, a title-screen button |
 | `pojarush-shaders` | shader pack shortcuts and a Video Settings button |
+| `pojarush-firstperson` | your own body in first person (`set_first_person_body`) |
+| `pojarush-punchy` | first-person hand animations with a strength for each (`set_hand_animations`) |
 | `pojarush-3dskinlayers` | models built in code and attached to the player |
 | `pojarush-geckodemo` | GeckoLib-style models and animations |
 | `combat-hitboxes` | drawing shapes in the world, reading entities |
@@ -57,7 +60,7 @@ All in the launcher repository, folder `horizon/mods/`
 
 - Game: Minecraft Java **26.3**. Manifest `minecraft = "26.3"`.
 - Code mods are WebAssembly and run only in the **64-bit** APK (`arm64-v8a`). The 32-bit APK runs content mods only.
-- The mod API has a **level** (currently **15**). A mod needs the level of the newest function it calls.
+- The mod API has a **level** (currently **18**). A mod needs the level of the newest function it calls.
   `cargo horizon-mod check` prints it.
 - Mod author license used by the maintainer: `Mod Test3 License V1.0`
   (https://github.com/WandersTest3/Mod-Test3-License-V1.0). Do not invent a license for someone else's mod.

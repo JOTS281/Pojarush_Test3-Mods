@@ -326,6 +326,27 @@ render::hide_hitboxes(true);                           // leave out the game's o
 `set_world_shapes(shapes, on_top)`: `shapes` are hidden by blocks in front; `on_top` draw over everything (8192 each at most).
 Example: `combat-hitboxes`.
 
+## Pattern: first-person body and hand animations (capability `render`, level 17 and 18)
+
+```rust
+use horizon_mod_sdk::render::{self, HandAnimations};
+
+render::set_first_person_body(true);          // level 17: draw your own body in first person (head and hat left out)
+render::set_first_person_hand_hidden(false);  // level 17: true leaves out the vanilla arm (held items still draw)
+render::set_hand_animations(HandAnimations {  // level 18: the game keeps the last call; enabled: false gives vanilla back
+    enabled: true,
+    arm_holds_items: true,
+    sway: 1.0,
+    bob: 1.0,
+    breathe: 1.0,
+    swing: 1.0,
+    equip: 1.0,
+});
+```
+
+Each strength runs from 0 (off) to 2; 1 is the default look. Examples: `pojarush-firstperson` and `pojarush-punchy`, each with a
+key to turn it on or off and strengths on a settings page. Both were compiled and unit-tested, not tried on a device.
+
 ## Pattern: server mods (`api = "0.3"`, experimental)
 
 The SDK has a `server` module (`ServerMod`, `export_server_mod!`, typed command arguments, player and block events) for mods that

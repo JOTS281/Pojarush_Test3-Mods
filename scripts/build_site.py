@@ -26,6 +26,15 @@ def main():
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(SITE, out)
+    docs_out = out / "docs"
+    docs_out.mkdir()
+    pages = []
+    for f in sorted((ROOT / "docs").glob("*.md")):
+        shutil.copy(f, docs_out / f.name)
+        if f.stem != "README":
+            first = f.read_text(encoding="utf-8").split("\n", 1)[0].lstrip("# ").strip()
+            pages.append({"page": f.stem, "title": first})
+    write_json(docs_out / "index.json", {"schema": 1, "pages": pages})
     counts = release_downloads(CONFIG["repo"])
     projects = []
     for p in load_projects():

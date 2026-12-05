@@ -1,7 +1,7 @@
 # 6. API cheat sheet
 
 Every function a Pojarush code mod can call, with the **API level** it arrived at (the game serves every level up to its
-own; Pojarush 1.11.28 serves **level 16**). The tables below are generated from the launcher's own reference
+own; Pojarush 2.1.5 serves **level 18**). The tables below are generated from the launcher's own reference
 (`horizon/docs/api/mods-reference.md`, itself generated from `horizon.wit` and `api_level.rs`), so the names and levels are
 exact. The full reference, with every record and enum field, is in the launcher repository:
 
@@ -31,6 +31,8 @@ In Rust, call them as `horizon_mod_sdk::<interface>::<function>`; WIT `kebab-cas
 | 14 | 1.11.25 | `input::inventory`, `swap_offhand` |
 | 15 | 1.11.27 | `input::current_screen`, `open_inventory`, `close_inventory` |
 | 16 | 1.11.28 | `input::select_hotbar`, `swap_hands` (hotbar slot and the F key) |
+| 17 | 2.1.x | `render::set_first_person_body`, `set_first_person_hand_hidden` (own body in first person) |
+| 18 | 2.1.5 | `render::set_hand_animations` (first-person hand animations) |
 
 (The "Pojarush" column is the launcher version in which the level appeared, from the launcher's commit history.)
 
@@ -171,6 +173,9 @@ Shift + click arrives as `ui_select(id, 0xFFFFFFFF)`.
 | `render::set_far_terrain` | 7 | `func(far-terrain: option<far-terrain>)` | Draws the world beyond the render distance as distant terrain, out to `distance` chunks, until the next call (none ends it). |
 | `render::set_world_shapes` | 13 | `func(shapes: list<world-shape>, on-top: list<world-shape>)` | Draws lines in the world every frame until the next call: `shapes` hidden by the blocks in front of them, `on-top` over everything. |
 | `render::hide_hitboxes` | 13 | `func(hide: bool)` | Leaves out the game's own hitboxes (F3+B) while true, for a mod that draws its own with `set-world-shapes`. |
+| `render::set_first_person_body` | 17 | `func(on: bool)` | Draws the local player's own body in first person: its head and hat (and anything worn on the head) are left out and the body moves back so it does not cover the camera. Custom entity models (`player.jem`) and the parts hidden with `hide_player_parts` apply to it. |
+| `render::set_first_person_hand_hidden` | 17 | `func(hidden: bool)` | Leaves out the vanilla first-person arm (the held items still draw), for a mod that shows the arms of the body instead. |
+| `render::set_hand_animations` | 18 | `func(animations: hand-animations)` | Animates the first-person hands. The game keeps the last call's values; `enabled: false` gives vanilla's hands back. Fields: `enabled`, `arm_holds_items`, and `sway`, `bob`, `breathe`, `swing`, `equip` (each 0 off to 2, 1 the default look). |
 
 ### `recipes` (recipes, experimental)
 

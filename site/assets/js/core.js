@@ -38,6 +38,14 @@ const STRINGS = {
     nav_upload: "Upload a mod",
     nav_mine: "My mods",
     nav_account: "Account",
+    nav_docs: "Guide",
+    docs_title: "Guide to making mods",
+    docs_start: "Start here: what mods can do and how to make them",
+    docs_note: "This guide is written in English.",
+    docs_loadError: "This page could not be loaded. Check your connection and reload.",
+    docs_prev: "Previous",
+    docs_next: "Next",
+    docs_all: "All pages",
     login: "Sign in with GitHub",
     logout: "Sign out",
     signedAs: "Signed in as {login}",
@@ -314,6 +322,14 @@ const STRINGS = {
     nav_upload: "Enviar um mod",
     nav_mine: "Meus mods",
     nav_account: "Conta",
+    nav_docs: "Guia",
+    docs_title: "Guia para criar mods",
+    docs_start: "Comece aqui: o que os mods podem fazer e como criá-los",
+    docs_note: "Este guia está escrito em inglês.",
+    docs_loadError: "Não foi possível carregar esta página. Verifique a conexão e recarregue.",
+    docs_prev: "Anterior",
+    docs_next: "Próxima",
+    docs_all: "Todas as páginas",
     login: "Entrar com o GitHub",
     logout: "Sair",
     signedAs: "Conectado como {login}",
@@ -710,6 +726,7 @@ export const ICONS = {
   edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
   link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>',
   flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H20v14H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3M9 8h6"/></svg>',
   external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>',
   mark: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>'
@@ -911,8 +928,9 @@ export function chrome(active) {
   const top = document.createElement("header");
   top.className = "topbar";
   top.innerHTML = `<a class="brand" href="./"><span class="brand-mark">${ICONS.mark}</span>Pojarush Mods</a>
+    <div class="top-actions"><a class="docs-link" href="docs.html">${ICONS.book}<span>${esc(t("nav_docs"))}</span></a>
     <label><span hidden>Language</span><select class="lang" aria-label="Language">${Object.entries(LANGS)
-      .map(([k, v]) => `<option value="${k}"${k === lang ? " selected" : ""}>${esc(v)}</option>`).join("")}</select></label>`;
+      .map(([k, v]) => `<option value="${k}"${k === lang ? " selected" : ""}>${esc(v)}</option>`).join("")}</select></label></div>`;
   top.querySelector("select").onchange = e => { local.setItem("pm_lang", e.target.value); location.reload(); };
   document.body.prepend(top);
 
@@ -953,7 +971,7 @@ export function chrome(active) {
 
 function inline(s) {
   let out = "";
-  const re = /(`+)([\s\S]*?)\1|!\[([^\]]*)\]\(([^)\s]+)\)|\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|__([^_]+)__|\*([^*\s][^*]*)\*|_([^_\s][^_]*)_/g;
+  const re = /(`+)([\s\S]*?)\1|!\[([^\]]*)\]\(([^)\s]+)\)|\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|(?<![A-Za-z0-9])__([^_]+)__(?![A-Za-z0-9])|\*([^*\s][^*]*)\*|(?<![A-Za-z0-9])_([^_\s][^_]*)_(?![A-Za-z0-9])/g;
   let last = 0;
   let m;
   while ((m = re.exec(s))) {
@@ -972,7 +990,60 @@ function inline(s) {
   return out + esc(s.slice(last));
 }
 
-export function markdown(src) {
+function tableCells(line) {
+  const text = line.trim().replace(/^\|/, "").replace(/(^|[^\\])\|$/, "$1");
+  const out = [];
+  let cur = "";
+  let tick = false;
+  for (let k = 0; k < text.length; k++) {
+    const ch = text[k];
+    if (ch === "\\" && text[k + 1] === "|") { cur += "|"; k++; continue; }
+    if (ch === "`") tick = !tick;
+    if (ch === "|" && !tick) { out.push(cur.trim()); cur = ""; continue; }
+    cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+const LIST_MARK = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+
+function listHtml(lines) {
+  const first = LIST_MARK.exec(lines[0]);
+  const base = first[1].length;
+  const ordered = /\d/.test(first[2]);
+  const items = [];
+  for (const line of lines) {
+    const m = LIST_MARK.exec(line);
+    if (m && m[1].length <= base) items.push({ text: m[3], rest: [] });
+    else items[items.length - 1].rest.push(line);
+  }
+  const body = items.map(it => {
+    const text = [it.text];
+    const extra = [];
+    let k = 0;
+    while (k < it.rest.length && !LIST_MARK.test(it.rest[k]) && !/^\s+```/.test(it.rest[k])) text.push(it.rest[k++].trim());
+    while (k < it.rest.length) {
+      const l = it.rest[k];
+      if (/^\s+```/.test(l)) {
+        const indent = l.length - l.trimStart().length;
+        const code = [];
+        k++;
+        while (k < it.rest.length && !/^\s+```/.test(it.rest[k])) code.push(it.rest[k++].slice(indent));
+        k++;
+        extra.push(`<pre><code>${esc(code.join("\n"))}</code></pre>`);
+      } else if (LIST_MARK.test(l)) {
+        const sub = [];
+        while (k < it.rest.length && !/^\s+```/.test(it.rest[k])) sub.push(it.rest[k++]);
+        extra.push(listHtml(sub));
+      } else k++;
+    }
+    return `<li>${inline(text.join(" "))}${extra.join("")}</li>`;
+  }).join("");
+  return ordered ? `<ol>${body}</ol>` : `<ul>${body}</ul>`;
+}
+
+export function markdown(src, opts = {}) {
   const lines = String(src || "").replace(/\r\n?/g, "\n").split("\n");
   const html = [];
   let i = 0;
@@ -992,23 +1063,36 @@ export function markdown(src) {
     if (/^>\s?/.test(line)) {
       const buf = [];
       while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ""));
-      html.push(`<blockquote>${markdown(buf.join("\n"))}</blockquote>`);
+      html.push(`<blockquote>${markdown(buf.join("\n"), opts)}</blockquote>`);
       continue;
     }
-    const ul = /^\s*[-*+]\s+/, ol = /^\s*\d+[.)]\s+/;
-    if (ul.test(line) || ol.test(line)) {
-      const ordered = ol.test(line);
-      const re = ordered ? ol : ul;
-      const items = [];
-      while (i < lines.length && re.test(lines[i])) items.push(`<li>${inline(lines[i++].replace(re, ""))}</li>`);
-      html.push(ordered ? `<ol>${items.join("")}</ol>` : `<ul>${items.join("")}</ul>`);
+    if (LIST_MARK.test(line)) {
+      const block = [];
+      let fence = false;
+      while (i < lines.length) {
+        const l = lines[i];
+        if (/^\s+```/.test(l)) fence = !fence;
+        else if (!fence && !(l.trim() && (LIST_MARK.test(l) || /^\s+\S/.test(l)))) break;
+        block.push(lines[i++]);
+      }
+      html.push(listHtml(block));
+      continue;
+    }
+    if (/^\s*\|/.test(line) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(lines[i + 1])) {
+      const head = tableCells(line);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(tableCells(lines[i++]));
+      const th = head.map(c => `<th>${inline(c)}</th>`).join("");
+      const body = rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join("")}</tr>`).join("");
+      html.push(`<div class="table-wrap"><table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`);
       continue;
     }
     if (!line.trim()) { i++; continue; }
     const buf = [];
-    while (i < lines.length && lines[i].trim() && !/^(```|#{1,4}\s|>|\s*[-*+]\s+|\s*\d+[.)]\s+)/.test(lines[i])) buf.push(lines[i++]);
+    while (i < lines.length && lines[i].trim() && !/^(```|#{1,4}\s|>|\|\s*|\s*[-*+]\s+|\s*\d+[.)]\s+)/.test(lines[i])) buf.push(lines[i++]);
     if (!buf.length) buf.push(lines[i++]);
-    html.push(`<p>${buf.map(inline).join("<br>")}</p>`);
+    html.push(`<p>${opts.wrap ? inline(buf.join(" ")) : buf.map(inline).join("<br>")}</p>`);
   }
   return html.join("\n");
 }

@@ -73,6 +73,7 @@ When a wasm mod looks half-working, read `logs/latest.log` for the "unprovided" 
 
 - How long the first compile of an upstream wasm mod takes on a phone (about 90 s in a debug PC build; 0.4 s from cache).
 - Auto Totem's timings and the inventory open/close path under real survival play.
+- First-person body and hand animations (levels 17 and 18, `pojarush-firstperson` and `pojarush-punchy`): compiled and unit-tested, not tried on a device; the arm's position under a held item was computed without seeing it on screen.
 - Anything that depends on a specific GPU or driver (drawing, shaders): behavior can differ between devices.
 
 ## How to ask for a missing feature
